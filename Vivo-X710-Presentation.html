@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vivo X710 - Product Details Page Project</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      color: #ffffff;
+      overflow: hidden;
+    }
+
+    .presentation-container {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .slide-wrapper {
+      width: 100%;
+      max-width: 1400px;
+      height: 100%;
+      max-height: 800px;
+      background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+      border-radius: 24px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      border: 2px solid rgba(229, 62, 62, 0.3);
+    }
+
+    .slide {
+      width: 100%;
+      height: 100%;
+      padding: 4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      opacity: 0;
+      position: absolute;
+      transition: opacity 0.7s ease-in-out;
+      overflow-y: auto;
+      background: linear-gradient(135deg, rgba(15, 52, 96, 0.95) 0%, rgba(22, 33, 62, 0.95) 100%);
+    }
+
+    .slide.active {
+      opacity: 1;
+      position: relative;
+    }
+
+    /* ===== SLIDE 1: TITLE ===== */
+    .slide-1 {
+      text-align: center;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .slide-1 h1 {
+      font-size: 4rem;
+      color: #e53e3e;
+      margin-bottom: 1rem;
+      font-weight: 700;
+      text-shadow: 0 4px 12px rgba(229, 62, 62, 0.3);
+    }
+
+    .slide-1 .subtitle {
+      font-size: 1.8rem;
+      color: #cbd5e0;
+      margin-bottom: 2rem;
+      font-weight: 300;
+    }
+
+    .slide-1 .student {
+      font-size: 1.2rem;
+      color: #a0aec0;
+      margin-top: 3rem;
+    }
+
+    .slide-1 .student strong {
+      color: #ffffff;
+      font-weight: 600;
+      display: block;
+      margin-top: 0.5rem;
+      font-size: 1.4rem;
+    }
+
+    /* ===== SLIDE CONTENT ===== */
+    .slide-content h2 {
+      font-size: 2.8rem;
+      color: #e53e3e;
+      margin-bottom: 2rem;
+      font-weight: 700;
+      text-shadow: 0 2px 8px rgba(229, 62, 62, 0.2);
+    }
+
+    .content-section {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .section-block {
+      background: rgba(255, 255, 255, 0.05);
+      border-left: 4px solid #e53e3e;
+      padding: 1.5rem;
+      border-radius: 8px;
+      backdrop-filter: blur(10px);
+    }
+
+    .section-block h3 {
+      font-size: 1.4rem;
+      color: #e53e3e;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    .section-block p {
+      font-size: 1.1rem;
+      color: #cbd5e0;
+      line-height: 1.8;
+      margin-bottom: 1rem;
+    }
+
+    .section-block strong {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .section-block ul {
+      padding-right: 2rem;
+      margin: 1rem 0;
+    }
+
+    .section-block li {
+      font-size: 1.1rem;
+      color: #cbd5e0;
+      margin-bottom: 0.75rem;
+      line-height: 1.8;
+      list-style-type: disc;
+    }
+
+    .tech-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .tech-item {
+      background: linear-gradient(135deg, rgba(229, 62, 62, 0.1), rgba(229, 62, 62, 0.05));
+      border: 1px solid rgba(229, 62, 62, 0.3);
+      border-radius: 10px;
+      padding: 1.2rem;
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .tech-item:hover {
+      background: linear-gradient(135deg, rgba(229, 62, 62, 0.2), rgba(229, 62, 62, 0.1));
+      transform: translateY(-2px);
+      border-color: rgba(229, 62, 62, 0.5);
+    }
+
+    .tech-item::before {
+      content: "✓ ";
+      color: #e53e3e;
+      font-weight: 700;
+      margin-right: 0.5rem;
+    }
+
+    .demo-link {
+      background: linear-gradient(135deg, rgba(229, 62, 62, 0.15), rgba(229, 62, 62, 0.05));
+      border: 2px solid #e53e3e;
+      border-radius: 12px;
+      padding: 1.2rem 1.5rem;
+      margin-top: 1.5rem;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .demo-link:hover {
+      background: linear-gradient(135deg, rgba(229, 62, 62, 0.25), rgba(229, 62, 62, 0.1));
+      transform: scale(1.02);
+      box-shadow: 0 8px 24px rgba(229, 62, 62, 0.2);
+    }
+
+    .demo-link a {
+      color: #e53e3e;
+      font-size: 1.2rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .demo-link a:hover {
+      color: #ffffff;
+    }
+
+    /* ===== NAVIGATION ===== */
+    .controls {
+      position: absolute;
+      bottom: 2rem;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      z-index: 10;
+    }
+
+    button {
+      background: linear-gradient(135deg, #e53e3e, #c53030);
+      color: #ffffff;
+      border: none;
+      padding: 0.9rem 2.5rem;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 20px rgba(229, 62, 62, 0.3);
+    }
+
+    button:hover:not(:disabled) {
+      background: linear-gradient(135deg, #c53030, #a01b1b);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(229, 62, 62, 0.4);
+    }
+
+    button:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .slide-indicator {
+      position: absolute;
+      bottom: 2rem;
+      right: 2rem;
+      color: #cbd5e0;
+      font-size: 1.1rem;
+      font-weight: 600;
+      background: rgba(229, 62, 62, 0.1);
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      border: 1px solid rgba(229, 62, 62, 0.3);
+    }
+
+    /* ===== SCROLLBAR ===== */
+    .slide::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    .slide::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+    }
+
+    .slide::-webkit-scrollbar-thumb {
+      background: linear-gradient(135deg, #e53e3e, #c53030);
+      border-radius: 10px;
+      border: 2px solid rgba(15, 52, 96, 0.95);
+    }
+
+    .slide::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(135deg, #c53030, #a01b1b);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .slide {
+        padding: 3rem;
+      }
+
+      .slide-1 h1 {
+        font-size: 3rem;
+      }
+
+      .slide-content h2 {
+        font-size: 2.2rem;
+      }
+
+      .tech-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .slide {
+        padding: 2rem;
+      }
+
+      .slide-1 h1 {
+        font-size: 2.2rem;
+      }
+
+      .slide-content h2 {
+        font-size: 1.6rem;
+      }
+
+      .tech-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .controls {
+        gap: 1rem;
+      }
+
+      button {
+        padding: 0.7rem 1.8rem;
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="presentation-container">
+    <div class="slide-wrapper">
+
+      <!-- Slide 1: Title -->
+      <div class="slide active slide-1">
+        <h1>Product Details Page</h1>
+        <p class="subtitle">Vivo X710 (White)</p>
+        <p class="subtitle" style="font-size: 1.3rem; color: #a0aec0;">صفحة تفاصيل منتج</p>
+        <p class="student">Student Name: <strong>سميه البعول</strong></p>
+      </div>
+
+      <!-- Slide 2: Project Idea & Explanation -->
+      <div class="slide slide-content">
+        <h2>Project Idea & Explanation</h2>
+        <div class="content-section">
+          <div class="section-block">
+            <h3>💡 Project Concept:</h3>
+            <p>Build a <strong>Product Details Page (PDP)</strong> for <strong>Vivo X710 (White)</strong> using <strong>HTML & CSS only</strong>. The goal is to present product information clearly and guide users toward purchase decisions through structured layout and strategic CTAs.</p>
+          </div>
+
+          <div class="section-block">
+            <h3>📑 Page Structure:</h3>
+            <ul>
+              <li><strong>Header</strong> — Product name + anchor navigation links</li>
+              <li><strong>Hero Section</strong> — Large product image + title + description + CTA button</li>
+              <li><strong>Features</strong> — 4 feature cards highlighting key benefits</li>
+              <li><strong>Details & FAQ</strong> — Specifications list + trust signals</li>
+              <li><strong>Pricing & Footer</strong> — Price with discount + brand info + links</li>
+            </ul>
+          </div>
+
+          <div class="demo-link">
+            🔗 <a href="https://somaya127.github.io/Web-Page-Structure-Layout-Homework/" target="_blank" rel="noopener noreferrer">Live Demo</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3: Tools & Technologies Used -->
+      <div class="slide slide-content">
+        <h2>Tools & Technologies Used</h2>
+        <div class="content-section">
+          <div class="section-block">
+            <h3>🛠️ Technologies:</h3>
+            <div class="tech-grid">
+              <div class="tech-item">HTML5 (Semantic Tags)</div>
+              <div class="tech-item">CSS3 (Flexbox)</div>
+              <div class="tech-item">CSS Grid Layout</div>
+              <div class="tech-item">Responsive Design (Media Queries)</div>
+              <div class="tech-item">Hover Effects & Animations</div>
+              <div class="tech-item">GitHub Pages Deployment</div>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <h3>📦 Project Structure:</h3>
+            <ul style="margin-top: 0.75rem;">
+              <li><strong>index.html</strong> — Complete page markup</li>
+              <li><strong>styles.css</strong> — Layout & styling with Flex/Grid</li>
+              <li><strong>assets/</strong> — Product images</li>
+              <li><strong>workflow.md</strong> — Wireframe & development process</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 4: Project Demo -->
+      <div class="slide slide-content">
+        <h2>Project Demo & User Flow</h2>
+        <div class="content-section">
+          <div class="section-block">
+            <h3>🎯 User Journey:</h3>
+            <ul style="margin-top: 0.75rem;">
+              <li><strong>Entry:</strong> User lands on Header with navigation</li>
+              <li><strong>Explore:</strong> Hero section presents product with clear CTA</li>
+              <li><strong>Discover:</strong> Browse Features (4 cards) → Details (specs + FAQ)</li>
+              <li><strong>Convert:</strong> Review Pricing (with discount) → Complete purchase</li>
+              <li><strong>Trust:</strong> FAQ, shipping info, and return policy visible throughout</li>
+            </ul>
+          </div>
+
+          <div class="section-block">
+            <h3>📊 Live Demo:</h3>
+            <p style="margin-top: 0.75rem;">Visit the working prototype to see all sections in action:</p>
+            <div class="demo-link" style="margin-top: 0.75rem;">
+              🔗 <a href="https://somaya127.github.io/Web-Page-Structure-Layout-Homework/" target="_blank" rel="noopener noreferrer">View Full Demo</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 5: Challenges Faced -->
+      <div class="slide slide-content">
+        <h2>Challenges / Struggles Faced</h2>
+        <div class="content-section">
+          <div class="section-block">
+            <h3>⚙️ Layout Complexity</h3>
+            <p>Organizing page sections (Header → Hero → Features → Details → Pricing → Footer) without content overflow, ensuring clear visual hierarchy.</p>
+          </div>
+
+          <div class="section-block">
+            <h3>📱 Responsive Design</h3>
+            <p>Making cards and specifications display correctly across desktop, tablet, and mobile screens using Grid/Flexbox.</p>
+          </div>
+
+          <div class="section-block">
+            <h3>🎯 CTA Placement</h3>
+            <p>Positioning Call-to-Action buttons prominently while balancing with other important elements (trust signals, shipping info).</p>
+          </div>
+
+          <div class="section-block">
+            <h3>🔄 Cross-Device Testing</h3>
+            <p>Ensuring the page renders consistently and functions properly on all screen sizes without breaking layouts.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 6: How You Overcame Those Challenges -->
+      <div class="slide slide-content">
+        <h2>How You Overcame Those Challenges</h2>
+        <div class="content-section">
+          <div class="section-block">
+            <h3>✅ Section-by-Section Approach</h3>
+            <p>Built each page section independently, tested functionality at every step, and iterated based on feedback rather than trying to perfect everything at once.</p>
+          </div>
+
+          <div class="section-block">
+            <h3>✅ Strategic Use of CSS Tools</h3>
+            <p>Applied <strong>CSS Grid</strong> for multi-column layouts (Features, Details) and <strong>Flexbox</strong> for alignment and spacing, choosing the right tool for each task.</p>
+          </div>
+
+          <div class="section-block">
+            <h3>✅ Content Hierarchy</h3>
+            <p>Prioritized CTAs in Hero and Pricing sections, placed trust signals (FAQ, shipping) strategically to support purchase decisions without overwhelming users.</p>
+          </div>
+
+          <div class="section-block">
+            <h3>✅ Responsive Testing & Iteration</h3>
+            <p>Used Media Queries to adapt layouts for mobile/tablet, tested on multiple devices, and refined CSS based on real-world breakpoints.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="controls">
+        <button id="prevBtn" onclick="changeSlide(-1)">← السابق</button>
+        <button id="nextBtn" onclick="changeSlide(1)">التالي →</button>
+      </div>
+      <div class="slide-indicator">
+        <span id="slideNumber">1</span> / 6
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+
+    function showSlide(n) {
+      if (n >= totalSlides) {
+        currentSlide = totalSlides - 1;
+      }
+      if (n < 0) {
+        currentSlide = 0;
+      }
+
+      slides.forEach(slide => slide.classList.remove('active'));
+      slides[currentSlide].classList.add('active');
+
+      document.getElementById('slideNumber').textContent = currentSlide + 1;
+      document.getElementById('prevBtn').disabled = currentSlide === 0;
+      document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+    }
+
+    function changeSlide(n) {
+      currentSlide += n;
+      showSlide(currentSlide);
+    }
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') changeSlide(-1);
+      if (e.key === 'ArrowRight') changeSlide(1);
+    });
+
+    // Initialize
+    showSlide(currentSlide);
+  </script>
+</body>
+</html>
